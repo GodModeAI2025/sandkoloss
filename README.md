@@ -6,12 +6,25 @@ Reite 770 Meter durch die Felsentore, bevor nach 42 Sekunden die Nacht einbricht
 
 ## Start und Steuerung
 
-„Aufsteigen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Beim Öffnen lädt der Browser Three.js 0.180.0 von jsDelivr. Modelle, Texturen und Ton entstehen im Browser.
+„Aufsteigen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Modelle, Texturen und Ton entstehen im Browser.
 
 - Links und rechts oder A und D lenken. Richte den Kopf früh auf die Öffnung aus.
 - Halte Leertaste oder Umschalt zum Festhalten. Halte zusätzlich Unten oder S zum Tauchen. Lass die Richtung zum Auftauchen los und halte dich weiter fest. Nach gut dreieinhalb Sekunden taucht der Wurm von selbst auf.
 - Mit gedrückter Maustaste festhalten und lenken. Den Zeiger nach unten ziehen zum Abtauchen. Am Handy mit dem linken Daumen steuern und rechts „Halten“ drücken. Zum Tauchen den linken Daumen nach unten schieben.
-- Mit P oder Escape pausieren oder weiterspielen. Der Lautsprecher schaltet den Ton um.
+- Im Einzelspiel mit P oder Escape pausieren oder weiterspielen.
+- Der Lautsprecher schaltet den Ton um.
+
+## Online zu zweit
+
+Wer den Berg mit der meisten Restzeit erreicht, gewinnt. Sonst zählt der weitere Weg.
+
+1. Auf der Startseite „Online zu zweit“ wählen. „Raum erstellen“ anklicken und den Link an eine Person schicken. Den Tab geöffnet lassen.
+2. Link auf dem zweiten Gerät öffnen und „Beitreten“ wählen. Sobald beide da sind, startet die erste Person die Runde.
+3. Die Online-Anzeige öffnet die gemeinsame Pause. Nach einer kurzen Unterbrechung auf „Fortsetzen“ drücken. Für eine Revanche stimmen beide zu.
+
+Die Leitung startet und pausiert die Runde. Beide Browser führen einen eigenen Lauf nach denselben Regeln aus. Der geglättete türkisfarbene Schatten zeigt den empfangenen Standort in der Nähe. Er hat keinen Einfluss auf Kollisionen oder Punkte. Die Wertung beruht auf gegenseitigem Vertrauen.
+
+Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufbau werden PeerJS Cloud und Google STUN verwendet. Beim direkten Spielen kann die andere Person deine IP-Adresse sehen. Bei gesperrten Verbindungen hilft gegebenenfalls ein eigener TURN-Server. Einstellungen dafür bleiben im Tab. Wird der Tab mit dem Spielstand geschlossen, ist die Runde beendet. [Technik und Datenschutz](docs/ARCHITEKTUR.md)
 
 Die Einstellung für den Ton bleibt lokal im Browser.
 
@@ -56,10 +69,28 @@ Der Staub im ersten Tor weicht zur Seite. Zwischen den Pfeilern taucht ein grö�
 Der Test erreicht das Ziel in 2.477 Schritten mit zwei Tauchgängen und knapp einer Sekunde Restzeit. Weitere Fahrten prüfen den fehlenden Griff und die Kollision mit dem ersten niedrigen Felsriegel. Für die erste Sichtung, die drei Verbesserungsrunden und die Schlusskontrolle entstanden je zwölf Bilder in Chrome, davon jeweils mindestens zwei im beschriebenen Moment. Die Bildfolge lässt sich mit Node.js, Playwright und installiertem Google Chrome erneut erzeugen. Der Test steuert den Animationstakt und verwendet die Eingaben des Spiels.
 
 ```sh
-npm install --no-save --package-lock=false playwright
-node test.cjs /tmp/sandkoloss-bilder
+npm ci --ignore-scripts
+node test.cjs sandkoloss-bilder
 ```
 
-Bei normalem Browser-Takt ergab die kurze Messung in Chrome auf einem Mac mit M5 Max 59,7 Bilder pro Sekunde bei 1440 × 810 Renderpixeln. 95 Prozent der Zeitabstände lagen bei höchstens 16,7 ms. Die Leistung auf anderen Geräten kann abweichen. Schmale Bildschirme und Touch wurden in Chrome emuliert. Kleine Felsstücke werden gemeinsam gezeichnet und die Staubwolken bestehen aus wiederverwendeten Partikeln.
+Bei normalem Browser-Takt ergab die kurze Messung in Chrome auf einem Mac mit M5 Max 60 Bilder pro Sekunde bei 1440 × 810 Renderpixeln. 95 Prozent der Zeitabstände lagen bei höchstens 16,8 ms. Die Leistung auf anderen Geräten kann abweichen. Schmale Bildschirme und Touch wurden in Chrome emuliert. Kleine Felsstücke werden gemeinsam gezeichnet und die Staubwolken bestehen aus wiederverwendeten Partikeln.
 
 Die Tunnel sind eine mitlaufende Ansicht des Untergrunds. Die Kollision folgt der Öffnung jedes Tors, einzelne kleine Steine sind Dekoration. Der große zweite Wurm kreuzt den Weg nur einmal.
+
+## Nachbauen und prüfen
+
+Für die Entwicklung braucht es Node.js, npm und Google Chrome. Firefox und WebKit werden für die zusätzliche Browserprüfung über Playwright installiert.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run check
+npm test
+npx playwright install firefox webkit
+npm run test:browser
+npm run test:online
+```
+
+Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung benötigt Internet. Zwei getrennte Chrome-Prozesse öffnen einen echten Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
+
+[Projektauftrag und Erkenntnisse](PROMPT.md) · [Architektur](docs/ARCHITEKTUR.md)

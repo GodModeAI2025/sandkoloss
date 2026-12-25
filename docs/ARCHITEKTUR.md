@@ -28,6 +28,14 @@ Die Leitung startet und pausiert die Runde. Beide Browser führen einen eigenen 
 
 Das unveränderte `vendor/pq.min.js` schützt den Datenkanal zusätzlich mit ML-KEM-768, P-256 und AES-GCM. Es bindet die Einladung an die Sitzung und enthält die Lizenzhinweise der verwendeten Noble-Bibliotheken. Ein fehlgeschlagener Aufbau führt zu keiner ungeschützten Verbindung. Die Anwendung benötigt weder Tonaufnahme noch Kamera. Nach einer kurzen Unterbrechung können die beiden Tabs weiterspielen. Geht beim Neuladen der Spielstand verloren, muss die Runde neu beginnen.
 
+## Fahrhilfe und Darstellung
+
+Das nächste Tor und der Felsriegel verwenden die Positionen der Kollisionsprüfung. Die Warnung berücksichtigt den sechs Meter breiten Vorbereich und mehr als eine Sekunde Anfahrt. Die Anzeige folgt der maximalen Tauchzeit von 3,64 Sekunden und der anschließenden Sprungphase.
+
+Die Anzeige liest den Stand nach dem simulierten Schritt und wirkt weder auf die Physik noch auf die Punktvergabe zurück. Je Zeigerkennung und Tastaturcode bleibt die gehaltene Aktion bis zum letzten Loslassen aktiv. Fokusverlust, Pause und Neustart leeren die Zuordnung. Mit `prefers-reduced-motion` entfällt die Drehung der Kamera um die Blickachse. Stehende Menüs werden beim Wechsel und nach einer Größenänderung neu gezeichnet.
+
+[Prüfergebnisse und Bildpaar](RENNTEST.md)
+
 ## Grenzen der Prüfung
 
 Kleine Felsstücke werden gemeinsam gezeichnet und die Staubwolken bestehen aus wiederverwendeten Partikeln. Die Tunnel sind eine mitlaufende Ansicht des Untergrunds. Die Kollision folgt der Öffnung jedes Tors, einzelne kleine Steine sind Dekoration. Der große zweite Wurm kreuzt den Weg nur einmal. Die Bildfolge im [Spielbericht](../README.md) nutzt eine vorgegebene Uhr. Für Leistungswerte zählt der echte Browser-Takt. Das Online-Protokoll dient privaten Runden. Es gibt keine unabhängige Prüfung der Ergebnisse durch einen Turnierserver.

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
+import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
 import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
 import {person} from './people.js';
 import {grainMap,sandstone} from './rock.js';
@@ -25,7 +25,7 @@ function worm(){
       for(let j=0;j<10;j++){x+=dir+dice(-1,1);y+=dice(4,9);c.lineTo(x,y)}c.stroke();
     }
   });
-  const shell=mat(0x8e7567,{map:raw,bumpMap:raw,bumpScale:.36,roughness:.74,metalness:.11,emissiveMap:raw,emissive:0x49302a,emissiveIntensity:.42});
+  const shell=mat(0x8e7567,{map:raw,bumpMap:raw,bumpScale:.28,roughness:.57,metalness:.16,emissiveMap:raw,emissive:0x6a4539,emissiveIntensity:.49});
   const edge=mat(0xc59365,{roughness:.5}),horn=mat(0x2d2330),gap=mat(0x291e25);
   const unit=new T.Group();
   loft(unit,shell,[[-1.85,3.14],[-1.65,3.47],[-1.28,3.64],[-.93,3.72],[-.6,3.75],[.38,3.69],[.84,3.53],[1.22,3.29],[1.62,3.03]],34);
@@ -174,9 +174,8 @@ function desert(){
 
 function setup(){
   stats(['time','Bis zur Nacht'],['left','Zum Berg']);
-  const message=document.createElement('div');message.id='gate';$('#hud').append(message);
-  light=world({top:'#513776',horizon:'#ffbb8b',light:'#ffd0a1',ambient:'#aba5f5',ground:'#935245',sun:[-46,23,-81],
-    power:3.5,hemi:1.66,reflect:.23,fog:'#ff9464',density:.0062,exposure:1.08,shadow:73,map:1536,far:1320,glow:1.18});
+  light=world({top:'#513776',horizon:'#ffbb8b',light:'#ffd0a1',ambient:'#b0bdff',ground:'#ae7261',sun:[-46,23,-81],
+    power:3.5,hemi:1.85,reflect:.31,fog:'#ff9464',density:.0062,exposure:1.08,shadow:73,map:1536,far:1320,glow:1.18});
   worm();desert();
   star=glow(scene,0xffcb78,72,72,-52,18,-96,.84);
   gateFog=motes(scene,140,0xffb05a,12,{opacity:.43});
@@ -317,26 +316,34 @@ function draw(dt,t){
   underworld.visible=hole>.02;underworld.material.opacity=hole;
   underworld.position.set(s.x,s.y+3,s.z);
   for(const entry of guides)entry.arch.visible=hole<.63||abs(entry.z-d)>29;
-  lantern.position.copy(s).add(vec(0,6,2));lantern.intensity=hole*49;
+  lantern.position.copy(s).add(vec(0,6,2));lantern.intensity=hole*68;
   underworld.material.map.offset.y=wrap(d/22,1);
   for(const cloud of airDust)cloud.visible=(-cloud.position.z-d)>155;
   light.follow(x,0,-d);
   const evening=smooth(.17,1,1-clock/duration);
   light.sunlight.intensity=3.5-evening*2.15;
-  light.air.intensity=1.66-evening*.63;
-  scene.fog.color.set(0xff9970).lerp(new T.Color(0x705179),evening);
+  light.air.intensity=1.85-evening*.64;
+  scene.fog.color.set(0xffb178).lerp(new T.Color(0x666195),evening);
   scene.backgroundIntensity=1.1-.72*evening;
   star.position.z=-d-96;star.position.y=23-evening*30;star.material.opacity=(1-evening)*.49;
   const obs=state.phase==='intro'&&camera.aspect>1;
-  const at=vec(s.x+(obs?7:1.62)-yaw*4,s.y+7.82+sin(d*.214)*.11+loose*3,s.z+(obs?14:10)+max(0,1-camera.aspect)*4);
-  const aim=vec(x+(obs?-9:0)+yaw*7,s.y+3.89,-d-10);
-  view(at,aim,60+(speed-17.2)*.57,dt,6.1,-yaw*.11);
+  const at=vec(s.x+(obs?7:1.62)-yaw*4,s.y+8.41+sin(d*.214)*.086+loose*3,s.z+(obs?14:10)+max(0,1-camera.aspect)*4);
+  const aim=vec(x+(obs?-9:0)+yaw*7,s.y+3.89,-d-12);
+  view(at,aim,60+(speed-17.2)*.57,dt,7.8,-yaw*.083);
   setText('#time',max(0,clock).toFixed(1).replace('.',',')+' s');setText('#left',max(0,Math.ceil(length-d))+' m');
   const next=gates[lastArch];
-  let hint=grip?'Fest im Sattel':'Im Rückenwind';
-  if(dive>.19)hint=under>3?'Auftauchen · Festhalten':grip?'Unter Sand · Festhalten':'Jetzt festhalten!';
-  else if(next&&next[0]-d<104)hint=next[2]?'↓  Abtauchen  ·  '+max(0,round(next[0]-d))+' m':(abs(next[1]-x)<6?'Geradeaus':next[1]>x?'Nach rechts  →':'←  Nach links')+'  ·  Tor '+max(0,round(next[0]-d))+' m';
-  setText('#gate',hint);
+  if(failed)guide(failed,null,true);
+  else if(breach>.52||dive>0&&!under)guide('Auftauchen · Weiter halten',0,true);
+  else if(dive>0){
+    const left=max(0,3.64-under).toFixed(1).replace('.',',');
+    guide(grip?'Halten · Noch '+left+' s':'Jetzt festhalten!',null,!grip||under>3);
+  }else if(next&&next[0]-d<104){
+    const gap=next[0]-d,dist=max(0,Math.ceil(gap))+' m',offset=next[1]-x;
+    if(next[2]){
+      const now=gap<speed*1.08+6;
+      guide(now?'Tauchen + halten':'Felsriegel · '+dist,PI,now);
+    }else guide('Tor · '+dist,abs(offset)<6?0:Math.sign(offset)*1.24,abs(offset)>9.7&&gap<40);
+  }else guide(grip?'Fest im Sattel':'');
 }
 import {race} from './rennen.js';
 const duo=race({
@@ -359,5 +366,5 @@ run({duo,id:'sandkoloss',title:'Sand\nkoloss',over:'Das letzte Licht   /   770 m
  text:'Reite vor Einbruch der Nacht zum Berg. Folge den Toren und tauch unter den Felsriegeln hindurch.',
  aside:'Beim Abtauchen und Auftauchen festhalten. Unter Sand seid ihr schneller.',
  keys:'← →   Lenken     ↓   Tauchen     Leertaste   Festhalten\nZum Auftauchen ↓ loslassen. Mit gedrückter Maus lenken und unten tauchen.',
- phone:'Links steuern, nach unten tauchen. Dabei rechts „Halten“ drücken, bis der Wurm wieder oben ist.',
+ phone:'Links steuern. Beim Tauchen bis zum Auftauchen „Halten“ drücken.',
  actions:[['Space','Halten','␣'],['ArrowDown','Tauchen','↓']],mouseAxis:true,mouseKey:'Space',loss:'Die Wüste holt euch ein',setup,reset,tick,draw});

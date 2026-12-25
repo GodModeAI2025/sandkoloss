@@ -28,7 +28,19 @@ Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufb
 
 Die Einstellung für den Ton bleibt lokal im Browser.
 
-## Bildvergleich
+## Fahrhinweise und Kameraführung
+
+Vor dem Felsriegel wechselt die Entfernung rechtzeitig auf „Tauchen + halten“. Unter dem Sand siehst du die restliche Tauchzeit. Beim Sprung erinnert das Spiel daran, den Griff noch zu halten.
+
+Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerecht. Die Einstellung wird beim Laden gelesen. [Fahrvergleich und Prüfung](docs/RENNTEST.md)
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Sandkoloss, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Sandkoloss, optimierte Fahrt](bilder/fahrt-neu.jpg) |
+
+524 m vor dem Berg unter dem ersten Felsriegel, jeweils bei Spielschritt 823.
+
+## Erster Bildvergleich
 
 Der Staub im ersten Tor weicht zur Seite. Zwischen den Pfeilern taucht ein größerer Wurm auf. Beide Aufnahmen zeigen denselben Spielschritt 391 bei gleicher Eingabe und 1152 × 648 Pixeln.
 

@@ -75,3 +75,11 @@ Three.js verbindet die Körperringe über Quaternionen und eine gemeinsame Spur.
 Der Test erreicht das Ziel in 2.477 Schritten mit zwei Tauchgängen und knapp einer Sekunde Restzeit. Weitere Fahrten prüfen den fehlenden Griff und die Kollision mit dem ersten niedrigen Felsriegel. Der Staub im ersten Tor weicht zur Seite. Zwischen den Pfeilern taucht ein größerer Wurm auf. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Tunnel sind eine mitlaufende Ansicht des Untergrunds. Die Kollision folgt der Öffnung jedes Tors, einzelne kleine Steine sind Dekoration. Der große zweite Wurm kreuzt den Weg nur einmal.
+
+## Auftrag für die Überarbeitung nach Passregen
+
+Übertrage die Erkenntnisse zur vorausschauenden Kamera, lesbaren Fahrhinweisen und ruckelfreien Bedienung auf Sandkoloss. Die Fahrregeln, Strecken, Tasten, Geschwindigkeiten, Bestleistungen und das Online-Duell bleiben erhalten. Die Hilfe darf keine Eingabe übernehmen.
+
+Die Mitte des Hindernisses allein ist als Bezug zu spät. Den Sicherheitsabstand und die Zeit zum Abtauchen vorziehen. Die Hand am Griff braucht beim Auftauchen eine andere Rückmeldung als der Tauchbefehl.
+
+Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.

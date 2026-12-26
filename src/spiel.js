@@ -25,7 +25,7 @@ function worm(){
       for(let j=0;j<10;j++){x+=dir+dice(-1,1);y+=dice(4,9);c.lineTo(x,y)}c.stroke();
     }
   });
-  const shell=mat(0x8e7567,{map:raw,bumpMap:raw,bumpScale:.28,roughness:.57,metalness:.16,emissiveMap:raw,emissive:0x6a4539,emissiveIntensity:.49});
+  const shell=mat(0x94786a,{map:raw,bumpMap:raw,bumpScale:.32,roughness:.43,metalness:.24,emissiveMap:raw,emissive:0x6a4539,emissiveIntensity:.49});
   const edge=mat(0xc59365,{roughness:.5}),horn=mat(0x2d2330),gap=mat(0x291e25);
   const unit=new T.Group();
   loft(unit,shell,[[-1.85,3.14],[-1.65,3.47],[-1.28,3.64],[-.93,3.72],[-.6,3.75],[.38,3.69],[.84,3.53],[1.22,3.29],[1.62,3.03]],34);
@@ -99,7 +99,7 @@ function desert(){
     return [x,altitude(x,d),-d];
   });
   const floorTex=grainMap(21);floorTex.repeat.set(28,66);
-  const m=mat(0xffb76a,{map:floorTex,bumpMap:floorTex,bumpScale:.063,roughness:.91});
+  const m=mat(0xffb76a,{map:floorTex,bumpMap:floorTex,bumpScale:.093,roughness:.86});
   const tunnelCenter=new T.Vector3(),sink={value:0};
   m.onBeforeCompile=shader=>{
     shader.uniforms.lead={value:tunnelCenter};shader.uniforms.sink=sink;
@@ -175,7 +175,7 @@ function desert(){
 function setup(){
   stats(['time','Bis zur Nacht'],['left','Zum Berg']);
   light=world({top:'#513776',horizon:'#ffbb8b',light:'#ffd0a1',ambient:'#b0bdff',ground:'#ae7261',sun:[-46,23,-81],
-    power:3.5,hemi:1.85,reflect:.31,fog:'#ff9464',density:.0062,exposure:1.08,shadow:73,map:1536,far:1320,glow:1.18});
+    power:3.96,hemi:1.61,reflect:.38,fog:'#ff9464',density:.0062,exposure:1.08,shadow:73,map:1536,far:1320,glow:1.18});
   worm();desert();
   star=glow(scene,0xffcb78,72,72,-52,18,-96,.84);
   gateFog=motes(scene,140,0xffb05a,12,{opacity:.43});
@@ -365,6 +365,6 @@ const duo=race({
 run({duo,id:'sandkoloss',title:'Sand\nkoloss',over:'Das letzte Licht   /   770 m',start:'Aufsteigen',
  text:'Reite vor Einbruch der Nacht zum Berg. Folge den Toren und tauch unter den Felsriegeln hindurch.',
  aside:'Beim Abtauchen und Auftauchen festhalten. Unter Sand seid ihr schneller.',
- keys:'← →   Lenken     ↓   Tauchen     Leertaste   Festhalten\nZum Auftauchen ↓ loslassen. Mit gedrückter Maus lenken und unten tauchen.',
- phone:'Links steuern. Beim Tauchen bis zum Auftauchen „Halten“ drücken.',
+ controls:[['← →','Lenken'],['↓ halten','Tauchen'],['Leertaste halten','Bis zum Auftauchen festhalten'],['Maus ziehen','Halten und steuern, unten tauchen']],
+ phone:'Links lenken. „Halten“ drücken, dann „Tauchen“. Erst nach dem Auftauchen loslassen.',
  actions:[['Space','Halten','␣'],['ArrowDown','Tauchen','↓']],mouseAxis:true,mouseKey:'Space',loss:'Die Wüste holt euch ein',setup,reset,tick,draw});

@@ -83,3 +83,33 @@ Die Tunnel sind eine mitlaufende Ansicht des Untergrunds. Die Kollision folgt de
 Die Mitte des Hindernisses allein ist als Bezug zu spät. Den Sicherheitsabstand und die Zeit zum Abtauchen vorziehen. Die Hand am Griff braucht beim Auftauchen eine andere Rückmeldung als der Tauchbefehl.
 
 Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Reite vor Einbruch der Nacht durch die Felsentore. Richte den Kopf früh aus und halte dich beim Tauchen fest. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+← → – Lenken · ↓ halten – Tauchen · Leertaste halten – Bis zum Auftauchen festhalten · Maus ziehen – Halten und steuern, unten tauchen
+
+Links lenken. „Halten“ drücken, dann „Tauchen“. Erst nach dem Auftauchen loslassen.
+
+### Was sich im Spiel gezeigt hat
+
+Tauchen und Festhalten enden zu verschiedenen Zeiten. Deshalb darf das Loslassen der Tauchtaste den Halt nicht mit aufheben.
+
+Das Licht schimmert auf den gerillten Panzerplatten. Die Sandoberfläche streut es breiter. Dunkle Flächen hinter den Zeitangaben halten die Zahlen im Staub lesbar.
+
+### Wiederholbare Prüfung
+
+Festhalten, abtauchen und die Tauchtaste zuerst lösen. Bei der Rückkehr an die Oberfläche weiterlenken und erst danach loslassen.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 5 von 12, Spielschritt 437 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Sandkoloss vor der Änderung](bilder/steuerung-vorher.jpg) | ![Sandkoloss nach der Änderung](bilder/steuerung-nachher.jpg) |

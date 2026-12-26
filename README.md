@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/sandkoloss/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Reite 770 Meter durch die Felsentore, bevor nach 42 Sekunden die Nacht einbricht. Die dunklen Ringe folgen einander mit Verzögerung. Unter dem Sand macht der Wurm deutlich mehr Strecke. Zwei niedrige Riegel zwingen zum Tauchen.
 
 ## Start und Steuerung

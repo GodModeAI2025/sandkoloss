@@ -1,8 +1,9 @@
-// Getrennte Browserprozesse, echte PeerJS-Vermittlung und RTCDataChannels. Keine Zugangsdaten protokollieren.
+// Getrennte Browserprozesse und echte RTCDataChannels. Die Vermittlung ist nachgebildet, mit ECHT=1 oder LIVE=1 läuft sie über PeerJS Cloud. Keine Zugangsdaten protokollieren.
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const slug=require('./package.json').name,source=fs.readFileSync(path.join(__dirname,'index.html'));
 const evidence=process.argv[2],live=process.env.LIVE==='1';
+const relay=live||process.env.ECHT?()=>{}:require('./vermittlung.cjs')();
 const stamp=require('node:crypto').createHash('sha256').update(source).digest('hex');
 const result={slug,live,sha256:stamp},errors=[];
 const click=async(p,id)=>{
@@ -49,10 +50,12 @@ async function test(){
       pages.push(p);p.setDefaultTimeout(11000);
       p.on('pageerror',e=>errors.push(String(e).slice(0,200)));
       p.on('console',m=>{if(m.type()==='error')errors.push(m.text().replace(/wss:.*/,'Vermittlung').slice(0,180))});
+      await relay(p);
       await p.addInitScript(()=>{
         let jobs=new Map(),seq=0,t=1100;
         window.requestAnimationFrame=cb=>{jobs.set(++seq,cb);return seq};
         window.cancelAnimationFrame=key=>jobs.delete(key);
+        window.waiting=()=>jobs.size>0;
         window.stepFrames=n=>{
           while(n-->0){
             t+=1000/60;const batch=jobs;jobs=new Map();
@@ -67,6 +70,7 @@ async function test(){
       });
       const response=await p.goto(addr,{waitUntil:'load',timeout:40000});
       assert.ok(response.ok());assert.ok(source.equals(await response.body()),'Website weicht ab');
+      await wait(p,()=>waiting()); // Bilder werden vor dem ersten Takt entpackt
       await loop(p,2);assert.deepEqual(errors,[]);
       return p;
     }

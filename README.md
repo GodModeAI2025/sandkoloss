@@ -8,7 +8,7 @@ Reite 770 Meter durch die Felsentore, bevor nach 42 Sekunden die Nacht einbricht
 
 ## Start und Steuerung
 
-„Aufsteigen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Modelle, Texturen und Ton entstehen im Browser.
+„Aufsteigen“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Fels und Sand stammen von Poly Haven und stecken verkleinert in der Datei. Alles andere entsteht im Browser.
 
 - Links und rechts oder A und D lenken. Richte den Kopf früh auf die Öffnung aus.
 - Halte Leertaste oder Umschalt zum Festhalten. Halte zusätzlich Unten oder S zum Tauchen. Lass die Richtung zum Auftauchen los und halte dich weiter fest. Nach gut dreieinhalb Sekunden taucht der Wurm von selbst auf.
@@ -41,6 +41,20 @@ Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerec
 | ![Sandkoloss, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Sandkoloss, optimierte Fahrt](bilder/fahrt-neu.jpg) |
 
 524 m vor dem Berg unter dem ersten Felsriegel, jeweils bei Spielschritt 823.
+
+## Echte Oberflächen · 27. Dezember 2026
+
+Fels und Sand beruhen jetzt auf fotografierten Vorlagen von Poly Haven: [Schichtfels](https://polyhaven.com/a/cliff_side) und [Sand](https://polyhaven.com/a/gravelly_sand). Sie stehen unter [CC0](https://polyhaven.com/license). Die gezeichneten Windwellen liegen weiter über dem Sand. Regeln, Strecke und Fahrverhalten sind gleich geblieben.
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Gezeichnete Oberflächen](bilder/polyhaven-vorher.jpg) | ![Oberflächen aus Vorlagen](bilder/polyhaven-nachher.jpg) |
+
+658 m vor dem Berg, jeweils Spielschritt 391. Die Datei wächst von 0,65 auf 1,32 MB. Abwechselnd gemessen, in Chrome auf einem ausgelasteten Mac mit M5 Max bei 1600 × 900 und ohne Bildbegrenzung: vorher 474 und 446 Bilder pro Sekunde, jetzt 476 und 464. Der Start dauert bis zu 90 ms länger.
+
+Geprüft in Chrome mit Spielablauf, Touchgrößen, axe-core und einer Runde zu zweit über eine nachgebildete Vermittlung. Firefox und Safari liefen mit dieser Fassung noch nicht.
+
+`node werkzeug/bilder.cjs <Ordner mit den Vorlagen>` rechnet die Bilder neu.
 
 ## Erster Bildvergleich
 
@@ -105,6 +119,6 @@ npm run test:browser
 npm run test:online
 ```
 
-Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung benötigt Internet. Zwei getrennte Chrome-Prozesse öffnen einen echten Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
+Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung ersetzt die Vermittlung durch eine Nachbildung, `ECHT=1` nimmt PeerJS Cloud. Zwei getrennte Chrome-Prozesse öffnen einen Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
 
 [Projektauftrag und Erkenntnisse](PROMPT.md) · [Architektur](docs/ARCHITEKTUR.md)

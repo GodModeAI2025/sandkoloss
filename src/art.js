@@ -12,6 +12,13 @@ export function paint(w,h,draw,wrap=true){
   if(wrap)texture.wrapS=texture.wrapT=T.RepeatWrapping;
   texture.anisotropy=4;return texture;
 }
+// Eingebettetes Foto. Es ist beim Start fertig entpackt, damit kein Bild ohne Oberfläche erscheint.
+export async function photo(src,wrap=true){
+  const image=new Image();image.src=src;await image.decode();
+  const texture=new T.Texture(image);texture.colorSpace=T.SRGBColorSpace;
+  if(wrap)texture.wrapS=texture.wrapT=T.RepeatWrapping;
+  texture.anisotropy=8;texture.needsUpdate=true;return texture;
+}
 export function noiseMap(size=256,seed=8){
   const r=random(seed);
   return paint(size,size,(c,w,h)=>{

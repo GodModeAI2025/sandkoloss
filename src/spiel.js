@@ -1,8 +1,11 @@
 import * as T from 'three';
 import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
-import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
+import {photo,group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb,torus,tube,noiseMap} from './art.js';
 import {person} from './people.js';
 import {grainMap,sandstone} from './rock.js';
+import sandBild from './bilder/sand.webp';
+import felsBild from './bilder/fels.webp';
+const [sandFoto,cliff]=await Promise.all([photo(sandBild),photo(felsBild)]);
 
 const r=random(563),length=770,duration=42;
 const gates=[[115,3],[251,0,true],[374,-12],[489,10],[576,0,true],[698,-2]];
@@ -98,8 +101,12 @@ function desert(){
     const x=(u-.5)*410,d=v*1100-122;
     return [x,altitude(x,d),-d];
   });
-  const floorTex=grainMap(21);floorTex.repeat.set(28,66);
-  const m=mat(0xffb76a,{map:floorTex,bumpMap:floorTex,bumpScale:.093,roughness:.86});
+  const waves=grainMap(21),floorTex=paint(1024,1024,(c,w,h)=>{
+    for(let i=0;i<4;i++)c.drawImage(sandFoto.image,i%2*w/2,floor(i/2)*h/2,w/2,h/2);
+    c.globalCompositeOperation='soft-light';c.drawImage(waves.image,0,0,w,h);
+  });
+  floorTex.repeat.set(28,66);
+  const m=mat(new T.Color(2.1,1.25,.72),{map:floorTex,bumpMap:floorTex,bumpScale:.093,roughness:.86});
   const tunnelCenter=new T.Vector3(),sink={value:0};
   m.onBeforeCompile=shader=>{
     shader.uniforms.lead={value:tunnelCenter};shader.uniforms.sink=sink;
@@ -119,17 +126,8 @@ function desert(){
   const um=mat(0x81545b,{map:tunnelMap,bumpMap:tunnelMap,bumpScale:.18,side:T.DoubleSide,transparent:true});
   underworld=mesh(scene,cave,um,0,0,0,false);
   lantern=new T.PointLight(0xff8a30,0,31,1.3);scene.add(lantern);
-  const layers=paint(384,384,(c,w,h)=>{
-    const q=random(97);
-    c.fillStyle='#fffbf2';c.fillRect(0,0,w,h);
-    for(let i=0;i<148;i++){
-      const y=q(0,h);c.lineWidth=q(.31,2.7);c.strokeStyle=i%4?'#52171132':'#271d2d55';
-      c.beginPath();c.moveTo(0,y);
-      for(let x=0;x<=w;x+=6)c.lineTo(x,y+q(-1,1)+sin(x*.068)*1.3);
-      c.stroke();
-    }
-  });
-  const mineral=mat(0xffe1db,{vertexColors:true,map:layers,roughness:.88,flatShading:true,bumpMap:layers,bumpScale:.17});
+  cliff.repeat.set(3,3);
+  const mineral=mat(new T.Color(1.9,2.1,2.1),{vertexColors:true,map:cliff,roughness:.88,bumpMap:cliff,bumpScale:2});
   for(let j=0;j<4;j++)instances(scene,sandstone(4+j*9,11,14),mineral,45,(o,i)=>{
     const x=r(48,176)*(i%2?1:-1),d=r(-45,914);
     o.position.set(x,altitude(x,d)-4,-d);o.rotation.y=r(-3,3);

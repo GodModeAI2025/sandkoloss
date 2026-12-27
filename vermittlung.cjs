@@ -1,0 +1,2 @@
+// Nachgebildete PeerJS-Vermittlung für Tests, damit der öffentliche Dienst nicht belastet wird
+module.exports=()=>{const da=new Map;return seite=>seite.routeWebSocket(/0\.peerjs\.com/,ws=>{const id=new URL(ws.url()).searchParams.get('id');da.set(id,ws);ws.onMessage(t=>{const m=JSON.parse(t);if(m.type==='HEARTBEAT')return;const z=da.get(m.dst);z?z.send(JSON.stringify({...m,src:id})):ws.send(JSON.stringify({type:'EXPIRE',src:m.dst}))});ws.onClose(()=>{if(da.get(id)===ws)da.delete(id);ws.close()});ws.send('{"type":"OPEN"}')})};

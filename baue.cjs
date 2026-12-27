@@ -15,7 +15,7 @@ for(const [file,expected] of Object.entries({
 }
 const bundle=esbuild.buildSync({
   entryPoints:['src/spiel.js'],charset:'utf8',bundle:true,treeShaking:true,
-  target:'es2022',write:false,format:'esm',minify:true,legalComments:'none',
+  target:'es2022',write:false,format:'esm',minify:true,legalComments:'none',loader:{'.webp':'dataurl'},
   alias:{three:'./vendor/three/three.module.min.js'}
 }).outputFiles[0].text;
 const js='/*! Three.js 0.180.0\n'+read('vendor/three/LICENSE')+'\n*/\n'+bundle;

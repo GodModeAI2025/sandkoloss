@@ -17,6 +17,7 @@ async function test(){
     await p.addInitScript(()=>{
       let queue=new Map(),num=0,t=1100;
       window.requestAnimationFrame=cb=>{queue.set(++num,cb);return num};
+      window.waiting=()=>queue.size>0;
       window.cancelAnimationFrame=key=>queue.delete(key);
       window.stepFrames=n=>{
         while(n-->0){
@@ -27,6 +28,7 @@ async function test(){
       };
     });
     await p.goto(url,{waitUntil:'load',timeout:45000});
+    await p.waitForFunction(()=>waiting(),null,{polling:50}); // Bilder werden vor dem ersten Takt entpackt
     assert.deepEqual(errors,[]);
     const inspect=()=>p.evaluate(()=>{
       const e=document.getElementById('playfield');
